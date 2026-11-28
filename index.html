@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>给如妍的一份惊喜 ♡</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg,#DCEAF3,#F7F8FA,#B9D0E2);
+    font-family: Georgia,serif;
+    color: #647F99;
+    text-align: center;
+}
+
+.card {
+    width: 100%;
+    max-width: 500px;
+    padding: 40px 25px;
+    border-radius: 25px;
+    background: rgba(255,255,255,.82);
+    box-shadow: 0 15px 50px #7899B522;
+}
+
+h1 { font-weight: normal; letter-spacing: 2px; }
+p { line-height: 2; }
+
+button {
+    border: 0;
+    border-radius: 12px;
+    padding: 13px 25px;
+    margin: 7px;
+    background: #B9D0E2;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover { background: #8EABC3; }
+
+input {
+    width: 90%;
+    padding: 14px;
+    border: 1px solid #BFC8D2;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 18px;
+    margin: 15px;
+}
+
+.hidden { display: none; }
+
+#content { animation: fade 1s ease; }
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.cake { font-size: 65px; margin: 20px; }
+.small { font-size: 13px; letter-spacing: 4px; }
+</style>
+</head>
+<body>
+
+<div class="card">
+<div class="small">A LITTLE SURPRISE</div>
+<div style="font-size:30px;margin:15px">✧ ♡ ✧</div>
+
+<section id="login">
+<h1>给如妍的一份礼物</h1>
+<p>有一份特别的惊喜，正在等着你。</p>
+<p>请输入开启礼盒的密码</p>
+<input id="password" type="password" placeholder="输入密码">
+<br>
+<button onclick="checkPassword()">开启惊喜</button>
+<p id="error"></p>
+</section>
+
+<section id="welcome" class="hidden">
+<h1>欢迎进入秘密空间 ♡</h1>
+<p>你好，如妍。</p>
+<p>今天，我为你准备了一份特别的礼物。</p>
+<button onclick="countdown()">开始惊喜</button>
+</section>
+
+<section id="timer" class="hidden">
+<h1>正在准备你的生日礼物...</h1>
+<div id="number" style="font-size:65px">5</div>
+</section>
+
+<section id="cake" class="hidden">
+<div class="cake">🎂</div>
+<h1>生日快乐，如妍！</h1>
+<p>今天的主角是你。</p>
+<p>希望今天会成为你美好的回忆。</p>
+<button onclick="showGifts()">领取你的第一份礼物</button>
+</section>
+
+<section id="gifts" class="hidden">
+<h1>🎁 神秘礼物盒</h1>
+<p>这里有三份神秘礼物。</p>
+<button onclick="openGift(1)">✨ 礼物一</button>
+<button onclick="openGift(2)">♡ 礼物二</button>
+<button onclick="openGift(3)">🌷 礼物三</button>
+<p id="giftResult"></p>
+<button id="next" class="hidden" onclick="showLetter()">继续</button>
+</section>
+
+<section id="letter" class="hidden">
+<h1>最后的秘密...</h1>
+<p>其实，今天最特别的礼物不是任何东西。</p>
+<p>而是希望你能够一直开心。</p>
+<p>亲爱的如妍：</p>
+<p>
+希望你天天开心♡ 勇敢做自己。<br>
+愿你新岁胜旧岁。<br>
+无病、无忧、无虑、有趣、有盼、有爱♡<br>
+愿你此生尽兴盎然。<br>
+烟火灿烂！<br>
+生日快乐哦，我最好的朋友。
+</p>
+<button onclick="finish()">打开最后的祝福</button>
+</section>
+
+<section id="final" class="hidden">
+<div style="font-size:55px">🩵</div>
+<h1>生日快乐，如妍！</h1>
+<p>最好的事情，还在未来等着你。</p>
+<p>✨ 这份惊喜，只属于你。 ✨</p>
+<p>♡</p>
+</section>
+</div>
+
+<script>
+function show(id) {
+    document.querySelectorAll("section").forEach(s => s.classList.add("hidden"));
+    document.getElementById(id).classList.remove("hidden");
+}
+
+function checkPassword() {
+    const p = document.getElementById("password").value;
+    if (p === "02122010") {
+        show("welcome");
+    } else {
+        document.getElementById("error").innerText =
+        "密码不正确，请重新输入！";
+    }
+}
+
+function countdown() {
+    show("timer");
+    let n = 5;
+    document.getElementById("number").innerText = n;
+    const interval = setInterval(() => {
+        n--;
+        document.getElementById("number").innerText = n;
+        if (n <= 0) {
+            clearInterval(interval);
+            show("cake");
+        }
+    }, 1000);
+}
+
+function showGifts() {
+    show("gifts");
+}
+
+function openGift(n) {
+    const gifts = {
+        1: "✨ 愿你未来的每一天都充满好运！",
+        2: "♡ 愿你永远被温柔和爱包围！",
+        3: "🌷 愿你永远自由、快乐，闪闪发光！"
+    };
+    document.getElementById("giftResult").innerText = gifts[n];
+    document.getElementById("next").classList.remove("hidden");
+}
+
+function showLetter() {
+    show("letter");
+}
+
+function finish() {
+    show("final");
+}
+</script>
+
+</body>
+</html>
